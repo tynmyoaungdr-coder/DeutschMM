@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeutschLernen Myanmar - ဂျာမန်စာ လေ့လာကြမယ်</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Padauk for Myanmar & Nunito for Duolingo style -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Padauk', 'Nunito', sans-serif;
+            background-color: #ffffff;
+            color: #3c3c3c;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .font-display {
+            font-family: 'Nunito', 'Padauk', sans-serif;
+        }
+
+        /* Duolingo style 3D buttons */
+        .btn-duo {
+            transition: all 0.1s ease;
+            border-bottom-width: 4px;
+        }
+        .btn-duo:active:not(:disabled) {
+            border-bottom-width: 0px;
+            transform: translateY(4px);
+        }
+
+        .btn-green {
+            background-color: #1f2937;
+            border-color: #000000;
+            color: #ffce00;
+        }
+        .btn-green:hover:not(:disabled) {
+            background-color: #374151;
+        }
+
+        .btn-gold {
+            background-color: #ffce00;
+            border-color: #d9ae00;
+            color: #1f2937;
+        }
+        .btn-gold:hover:not(:disabled) {
+            background-color: #ffd633;
+        }
+
+        .btn-blue {
+            background-color: #dd0000;
+            border-color: #a80000;
+            color: white;
+        }
+        .btn-blue:hover:not(:disabled) {
+            background-color: #f01a1a;
+        }
+
+        .btn-red {
+            background-color: #dd0000;
+            border-color: #990000;
+            color: white;
+        }
+        .btn-green:hover:not(:disabled) {
+            background-color: #61e002;
+        }
+
+        .btn-blue {
+            background-color: #1cb0f6;
+            border-color: #1899d6;
+            color: white;
+        }
+        .btn-blue:hover:not(:disabled) {
+            background-color: #20c0ff;
+        }
+
+        .btn-red {
+            background-color: #ff4b4b;
+            border-color: #ea2b2b;
+            color: white;
+        }
+
+        .btn-white {
+            background-color: #ffffff;
+            border: 2px solid #e5e5e5;
+            border-bottom-width: 4px;
+            color: #3c3c3c;
+        }
+        .btn-white:hover:not(:disabled) {
+            background-color: #f7f7f7;
+        }
+        .btn-white.selected {
+            background-color: #fff8db;
+            border-color: #ffce00;
+            color: #1f2937;
+        }
+
+        /* Lesson Node 3D effect */
+        .lesson-node {
+            transition: all 0.15s ease;
+            border-bottom-width: 6px;
+        }
+        .lesson-node:active:not(.locked) {
+            border-bottom-width: 0px;
+            transform: translateY(6px);
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 flex justify-center min-h-screen">
+
+    <!-- Main Mobile-First App Container -->
+    <div id="app" class="w-full max-w-md bg-white min-h-screen shadow-xl flex flex-col relative overflow-x-hidden">
+        
+        <!-- Top Header (Shown on Home View) -->
+        <header id="home-header" class="sticky top-0 z-20 bg-white border-b-2 border-gray-200 px-4 py-3 flex items-center justify-between">
+            <!-- Custom Logo: Woman in German Dirndl holding German Flag -->
+            <div class="flex items-center gap-2 cursor-pointer" onclick="goHome()">
+                <div class="w-11 h-11 rounded-2xl bg-yellow-100 border-2 border-yellow-400 flex items-center justify-center overflow-hidden shadow-sm">
+                    <svg viewBox="0 0 100 100" class="w-10 h-10">
+                        <!-- Hair back -->
+                        <circle cx="50" cy="40" r="24" fill="#d97706"/>
+                        <!-- Braids -->
+                        <path d="M26 42 Q20 60 25 75" stroke="#d97706" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <path d="M74 42 Q80 60 75 75" stroke="#d97706" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <!-- Ribbons -->
+                        <circle cx="25" cy="72" r="3" fill="#ef4444"/>
+                        <circle cx="75" cy="72" r="3" fill="#ef4444"/>
+                        <!-- Body / Dirndl Dress -->
+                        <path d="M32 62 L68 62 L76 96 L24 96 Z" fill="#15803d"/> <!-- Green skirt -->
+                        <path d="M38 62 L62 62 L60 80 L40 80 Z" fill="#991b1b"/> <!-- Red bodice -->
+                        <!-- White Blouse Sleeves -->
+                        <circle cx="34" cy="65" r="7" fill="#ffffff"/>
+                        <circle cx="66" cy="65" r="7" fill="#ffffff"/>
+                        <!-- White Apron -->
+                        <path d="M39 78 L61 78 L66 96 L34 96 Z" fill="#ffffff"/>
+                        <!-- Bodice Lacing -->
+                        <path d="M44 66 L56 74 M56 66 L44 74" stroke="#fbbf24" stroke-width="2"/>
+                        <!-- Face -->
+                        <circle cx="50" cy="42" r="18" fill="#fde68a"/>
+                        <!-- Cheeks -->
+                        <circle cx="39" cy="47" r="3" fill="#fca5a5" opacity="0.7"/>
+                        <circle cx="61" cy="47" r="3" fill="#fca5a5" opacity="0.7"/>
+                        <!-- Eyes -->
+                        <circle cx="43" cy="40" r="2.5" fill="#1f2937"/>
+                        <circle cx="57" cy="40" r="2.5" fill="#1f2937"/>
+                        <!-- Smile -->
+                        <path d="M44 49 Q50 55 56 49" stroke="#1f2937" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <!-- Bangs -->
+                        <path d="M32 38 Q50 22 68 38 Q50 32 32 38" fill="#d97706"/>
+                        <!-- Flag Pole (held on right hand) -->
+                        <line x1="76" y1="72" x2="84" y2="18" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+                        <!-- German Flag -->
+                        <g transform="translate(82, 18) rotate(12)">
+                            <rect x="0" y="0" width="22" height="5" fill="#000000"/>
+                            <rect x="0" y="5" width="22" height="5" fill="#dd0000"/>
+                            <rect x="0" y="10" width="22" height="5" fill="#ffce00"/>
+                        </g>
+                        <!-- Hand holding flag -->
+                        <circle cx="75" cy="70" r="4" fill="#fde68a"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-display font-black text-gray-900 text-lg leading-tight tracking-tight">Deutsch<span class="text-[#dd0000]">MM</span></h1>
+                    <p class="text-[11px] font-bold text-gray-500">ဂျာမန်စာ လေ့လာကြမယ်</p>
+                </div>
+            </div>
+
+            <!-- Stats: Streak, Gems, Hearts -->
+            <div class="flex items-center gap-3 font-display font-extrabold text-sm">
+                <div class="flex items-center gap-1 text-[#dd0000]" title="နေ့စဉ်လေ့လာမှု">
+                    <i class="fa-solid fa-fire text-lg"></i>
+                    <span id="stat-streak">3</span>
+                </div>
+                <div class="flex items-center gap-1 text-[#d9ae00]" title="XP အမှတ်">
+                    <i class="fa-solid fa-gem text-lg"></i>
+                    <span id="stat-xp">120</span>
+                </div>
+                <div class="flex items-center gap-1 text-gray-900" title="အသက် (Hearts)">
+                    <i class="fa-solid fa-heart text-lg text-[#dd0000]"></i>
+                    <span id="stat-hearts">5</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== VIEW: HOME (LEARNING PATH) ==================== -->
+        <main id="view-home" class="flex-1 overflow-y-auto pb-24 px-4 pt-4">
+            <!-- Unit Banner (German Flag Theme) -->
+            <div class="bg-[#1f2937] text-white rounded-2xl p-4 mb-8 shadow-sm flex items-center justify-between border-b-4 border-[#dd0000]">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-[#ffce00]">အခန်း (၁) • Unit 1</p>
+                    <h2 class="text-lg font-bold mt-0.5">အခြေခံ နှုတ်ဆက်စကားများ</h2>
+                </div>
+                <button class="bg-[#ffce00] text-gray-900 hover:bg-yellow-300 p-2.5 rounded-xl transition font-bold" title="လမ်းညွှန်" onclick="showMessage('ဂျာမန်စာ လေ့လာရန် အောက်ပါ အဝိုင်းလေးများကို နှိပ်ပြီး စတင်ပါ!')">
+                    <i class="fa-solid fa-book-open text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Duolingo-style Winding Path -->
+            <div id="learning-path" class="flex flex-col items-center gap-6 py-2">
+                <!-- Nodes generated by JS -->
+            </div>
+        </main>
+
+        <!-- ==================== VIEW: LESSON QUIZ ==================== -->
+        <main id="view-lesson" class="hidden flex-1 flex flex-col justify-between min-h-screen bg-white">
+            <!-- Lesson Top Bar -->
+            <div class="px-4 pt-5 pb-3 flex items-center gap-4">
+                <button onclick="confirmExit()" class="text-gray-400 hover:text-gray-600 text-2xl p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <!-- Progress Bar -->
+                <div class="flex-1 bg-gray-200 h-4 rounded-full overflow-hidden">
+                    <div id="lesson-progress" class="bg-[#ffce00] h-full rounded-full transition-all duration-300" style="width: 0%">
+                        <div class="bg-white/40 h-1.5 mx-2 mt-1 rounded-full"></div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1 text-[#dd0000] font-display font-extrabold">
+                    <i class="fa-solid fa-heart text-lg"></i>
+                    <span id="lesson-hearts">5</span>
+                </div>
+            </div>
+
+            <!-- Question Area -->
+            <div class="flex-1 px-5 py-4 flex flex-col justify-center">
+                <h2 id="question-title" class="text-xl font-bold text-gray-800 mb-6">
+                    မှန်ကန်သော မြန်မာဘာသာပြန်ကို ရွေးပါ
+                </h2>
+
+                <!-- Character & Speech Bubble -->
+                <div class="flex items-center gap-4 mb-8">
+                    <!-- Mini Logo Character -->
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-sky-50 border-2 border-sky-100 flex items-center justify-center">
+                        <svg viewBox="0 0 100 100" class="w-14 h-14">
+                            <circle cx="50" cy="40" r="24" fill="#d97706"/>
+                            <path d="M32 62 L68 62 L76 96 L24 96 Z" fill="#15803d"/>
+                            <path d="M38 62 L62 62 L60 80 L40 80 Z" fill="#991b1b"/>
+                            <circle cx="50" cy="42" r="18" fill="#fde68a"/>
+                            <circle cx="43" cy="40" r="2.5" fill="#1f2937"/>
+                            <circle cx="57" cy="40" r="2.5" fill="#1f2937"/>
+                            <path d="M44 49 Q50 55 56 49" stroke="#1f2937" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            <path d="M32 38 Q50 22 68 38 Q50 32 32 38" fill="#d97706"/>
+                        </svg>
+                    </div>
+                    <!-- Speech Bubble with Audio Button -->
+                    <div class="relative bg-white border-2 border-gray-200 rounded-2xl px-4 py-3 shadow-sm flex items-center gap-3 flex-1">
+                        <button onclick="speakCurrentWord()" class="w-10 h-10 rounded-xl bg-[#1f2937] text-[#ffce00] flex items-center justify-center shrink-0 hover:bg-gray-800 active:scale-95 transition">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                        <div>
+                            <p id="question-word" class="font-display font-extrabold text-xl text-gray-800">Hallo</p>
+                            <p id="question-hint" class="text-xs text-gray-400 font-bold">အသံထွက်နားထောင်ရန် နှိပ်ပါ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Interaction Area: Options / Writing / Speaking -->
+                <div id="options-container" class="flex flex-col gap-3">
+                    <!-- Options generated by JS -->
+                </div>
+                <div id="writing-container" class="hidden flex flex-col gap-3">
+                    <textarea id="writing-input" rows="3" placeholder="ဂျာမန်စကားလုံးကို ဤနေရာတွင် ရိုက်ထည့်ပါ..." class="w-full border-2 border-gray-200 rounded-2xl p-4 text-lg font-display font-bold focus:outline-none focus:border-[#ffce00]"></textarea>
+                    <p class="text-xs text-gray-400 font-bold">* စာလုံးအကြီး/အသေး မခွဲခြားဘဲ စစ်ဆေးပေးပါမည်</p>
+                </div>
+                <div id="speaking-container" class="hidden flex flex-col items-center gap-4 py-4">
+                    <button id="btn-mic" onclick="startSpeechRecognition()" class="btn-duo btn-blue w-24 h-24 rounded-full flex items-center justify-center text-4xl shadow-lg">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                    <p id="speaking-status" class="text-sm font-bold text-gray-600 text-center">မိုက်ခရိုဖုန်းကို နှိပ်ပြီး ဂျာမန်လို ဖတ်ပြပါ</p>
+                    <p id="speaking-transcript" class="text-lg font-display font-black text-[#1f2937] min-h-[28px]"></p>
+                </div>
+            </div>
+
+            <!-- Bottom Check Bar -->
+            <div id="bottom-bar" class="p-4 border-t-2 border-gray-200 bg-white">
+                <button id="btn-check" onclick="checkAnswer()" disabled class="btn-duo w-full py-3.5 rounded-2xl font-bold text-lg tracking-wide uppercase bg-gray-200 text-gray-400 border-gray-300 cursor-not-allowed">
+                    စစ်ဆေးမယ်
+                </button>
+            </div>
+        </main>
+
+        <!-- ==================== VIEW: LESSON COMPLETE ==================== -->
+        <main id="view-complete" class="hidden flex-1 flex flex-col items-center justify-center p-6 text-center bg-white">
+            <div class="animate-pop">
+                <div class="w-28 h-28 mx-auto rounded-full bg-yellow-100 border-4 border-[#ffce00] flex items-center justify-center text-5xl text-[#dd0000] mb-6 shadow-md">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h2 class="text-3xl font-display font-black text-gray-900 mb-2">ဂုဏ်ယူပါတယ်!</h2>
+                <p class="text-gray-600 font-bold mb-8">သင်ခန်းစာကို အောင်မြင်စွာ ပြီးဆုံးသွားပါပြီ။</p>
+                
+                <div class="flex justify-center gap-4 mb-10">
+                    <div class="bg-[#ffce00] text-gray-900 rounded-2xl p-3 w-28 shadow-sm">
+                        <p class="text-xs font-bold uppercase opacity-90">ရရှိသော XP</p>
+                        <p class="text-2xl font-display font-black mt-1">+20</p>
+                    </div>
+                    <div class="bg-[#1f2937] text-[#ffce00] rounded-2xl p-3 w-28 shadow-sm">
+                        <p class="text-xs font-bold uppercase opacity-90">တိကျမှု</p>
+                        <p id="complete-accuracy" class="text-2xl font-display font-black mt-1">100%</p>
+                    </div>
+                </div>
+
+                <button onclick="goHome()" class="btn-duo btn-gold w-full py-3.5 rounded-2xl font-bold text-lg">
+                    ဆက်လုပ်မယ်
+                </button>
+            </div>
+        </main>
+
+        <!-- ==================== VIEW: PRACTICE (SRS, VOCAB, MISTAKES) ==================== -->
+        <main id="view-practice" class="hidden flex-1 overflow-y-auto pb-24 px-4 pt-5 bg-gray-50">
+            <div class="bg-[#1f2937] text-white rounded-2xl p-4 mb-5 border-b-4 border-[#ffce00]">
+                <h2 class="text-lg font-bold text-[#ffce00]"><i class="fa-solid fa-dumbbell mr-2"></i>လေ့ကျင့်ခန်း စင်တာ</h2>
+                <p class="text-xs text-gray-300 mt-0.5">Spaced Repetition (SRS)၊ Vocab Bank နှင့် အမှားပြန်လည်လေ့လာရန်</p>
+            </div>
+
+            <!-- Action Cards -->
+            <div class="grid grid-cols-2 gap-3 mb-6">
+                <button onclick="startMistakeReview()" class="btn-duo btn-red rounded-2xl p-4 text-left flex flex-col justify-between h-28">
+                    <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+                    <div>
+                        <p class="font-bold text-sm">အမှားများ ပြန်လေ့ကျင့်</p>
+                        <p class="text-xs opacity-90"><span id="practice-mistake-count">0</span> လုံး ရှိသည်</p>
+                    </div>
+                </button>
+                <button onclick="startSRSReview()" class="btn-duo btn-gold rounded-2xl p-4 text-left flex flex-col justify-between h-28">
+                    <i class="fa-solid fa-brain text-2xl"></i>
+                    <div>
+                        <p class="font-bold text-sm">SRS ပြန်လည်နွှေးမည်</p>
+                        <p class="text-xs opacity-90"><span id="practice-srs-count">0</span> လုံး အသင့်ရှိ</p>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Learned Vocab Bank -->
+            <div class="bg-white rounded-2xl p-4 border-2 border-gray-200 shadow-sm">
+                <h3 class="font-bold text-gray-800 mb-3 flex items-center justify-between">
+                    <span><i class="fa-solid fa-bookmark text-[#dd0000] mr-2"></i>သင်ယူပြီး စကားလုံးများ</span>
+                    <span id="practice-vocab-count" class="text-xs bg-yellow-100 text-gray-900 px-2 py-0.5 rounded-full font-bold">0</span>
+                </h3>
+                <div id="vocab-list" class="flex flex-col gap-2 max-h-64 overflow-y-auto">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </main>
+
+        <!-- ==================== VIEW: PROFILE & REWARDS ==================== -->
+        <main id="view-profile" class="hidden flex-1 overflow-y-auto pb-24 px-4 pt-5 bg-gray-50">
+            <div class="bg-white rounded-2xl p-5 border-2 border-gray-200 shadow-sm mb-5 text-center">
+                <div class="w-20 h-20 mx-auto rounded-full bg-yellow-100 border-4 border-[#ffce00] flex items-center justify-center text-3xl text-[#1f2937] mb-3">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <h2 class="text-xl font-bold text-gray-900">DeutschMM ကျောင်းသား</h2>
+                <p class="text-xs font-bold text-gray-500 mt-1">ဂျာမန်စာ လေ့လာသူ</p>
+                
+                <div class="grid grid-cols-3 gap-2 mt-4">
+                    <div class="bg-gray-50 rounded-xl p-2.5 border border-gray-200">
+                        <p class="text-xs text-gray-500 font-bold">Streak</p>
+                        <p class="text-lg font-display font-black text-[#dd0000]"><i class="fa-solid fa-fire mr-1"></i><span id="prof-streak">3</span></p>
+                    </div>
+                    <div class="bg-gray-50 rounded-xl p-2.5 border border-gray-200">
+                        <p class="text-xs text-gray-500 font-bold">XP အမှတ်</p>
+                        <p class="text-lg font-display font-black text-[#d9ae00]"><i class="fa-solid fa-gem mr-1"></i><span id="prof-xp">120</span></p>
+                    </div>
+                    <div class="bg-gray-50 rounded-xl p-2.5 border border-gray-200">
+                        <p class="text-xs text-gray-500 font-bold">စကားလုံး</p>
+                        <p class="text-lg font-display font-black text-[#1f2937]"><span id="prof-vocab">0</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rewards / Badges -->
+            <div class="bg-white rounded-2xl p-4 border-2 border-gray-200 shadow-sm">
+                <h3 class="font-bold text-gray-800 mb-3"><i class="fa-solid fa-award text-[#ffce00] mr-2"></i>ဆုတံဆိပ်များ (Rewards & Badges)</h3>
+                <div id="badges-list" class="flex flex-col gap-3">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </main>
+
+        <!-- ==================== VIEW: ADMIN PANEL ==================== -->
+        <main id="view-admin" class="hidden flex-1 overflow-y-auto pb-24 px-4 pt-5 bg-gray-50">
+            <div class="bg-[#1f2937] text-white rounded-2xl p-4 mb-5 border-b-4 border-[#dd0000] flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg font-bold text-[#ffce00]"><i class="fa-solid fa-user-shield mr-2"></i>Admin စီမံခန့်ခွဲမှု</h2>
+                    <p class="text-xs text-gray-300 mt-0.5">သင်ခန်းစာနှင့် စကားလုံးအသစ်များ ထည့်သွင်းရန်</p>
+                </div>
+                <button onclick="goHome()" class="text-gray-300 hover:text-white text-xl p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Add New Lesson Form -->
+            <div class="bg-white rounded-2xl p-4 border-2 border-gray-200 shadow-sm mb-5">
+                <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#dd0000]"></span> သင်ခန်းစာအသစ် (Lesson) ဖန်တီးရန်
+                </h3>
+                <div class="flex flex-col gap-3">
+                    <input id="admin-lesson-title" type="text" placeholder="သင်ခန်းစာ ခေါင်းစဉ် (ဥပမာ - မိသားစု)" class="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:border-[#ffce00]">
+                    <select id="admin-lesson-level" class="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:border-[#ffce00]">
+                        <option value="A1">A1 - အခြေခံ (Beginner)</option>
+                        <option value="A2">A2 - မူလတန်း (Elementary)</option>
+                        <option value="B1">B1 - အလယ်အလတ် (Intermediate)</option>
+                        <option value="B2">B2 - အဆင့်မြင့် (Upper Intermediate)</option>
+                    </select>
+                    <select id="admin-lesson-skill" class="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:border-[#ffce00]">
+                        <option value="reading">Reading (ဖတ်ခြင်း)</option>
+                        <option value="listening">Listening (နားထောင်ခြင်း)</option>
+                        <option value="writing">Writing (ရေးခြင်း)</option>
+                        <option value="speaking">Speaking (ပြောခြင်း)</option>
+                    </select>
+                    <select id="admin-lesson-color" class="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:border-[#ffce00]">
+                        <option value="bg-[#1f2937] border-black text-[#ffce00]">အနက်ရောင် (Black Theme)</option>
+                        <option value="bg-[#dd0000] border-[#990000] text-white">အနီရောင် (Red Theme)</option>
+                        <option value="bg-[#ffce00] border-[#d9ae00] text-gray-900">အဝါရောင် (Gold Theme)</option>
+                    </select>
+                    <button onclick="adminAddLesson()" class="btn-duo btn-gold w-full py-2.5 rounded-xl font-bold text-sm">
+                        <i class="fa-solid fa-plus mr-1"></i> သင်ခန်းစာ ထည့်မည်
+                    </button>
+                </div>
+            </div>
+
+            <!-- Add New Question/Word Form -->
+            <div class="bg-white rounded-2xl p-4 border-2 border-gray-200 shadow-sm">
+                <h3 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#ffce00]"></span> စကားလုံး / လေ့ကျင့်ခန်းအသစ် ထည့်ရန်
+                </h3>
+                <div class="flex flex-col gap-3">
+                    <div>
+                        <label class="text-xs font-bold text-gray-500 ml-1">ထည့်မည့် သင်ခန်းစာကို ရွေးပါ</label>
+                        <select id="admin-target-lesson" class="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:border-[#dd0000] mt-1">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    <input id="admin-word" type="text" placeholder="ဂျာမန်စကားလုံး (ဥပမာ - Danke)" class="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:border-[#dd0000]">
+                    <input id="admin-answer" type="text" placeholder="မြန်မာ အဖြေမှန် (ဥပမာ - ကျေးဇူးတင်ပါတယ်)" class="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:border-[#dd0000]">
+                    <input id="admin-wrong1" type="text" placeholder="အခြားရွေးချယ်စရာ ၁ (အမှား)" class="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:border-[#dd0000]">
+                    <input id="admin-wrong2" type="text" placeholder="အခြားရွေးချယ်စရာ ၂ (အမှား)" class="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:border-[#dd0000]">
+                    <input id="admin-wrong3" type="text" placeholder="အခြားရွေးချယ်စရာ ၃ (အမှား)" class="w-full border-2 border-gray-200 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:border-[#dd0000]">
+                    <button onclick="adminAddQuestion()" class="btn-duo btn-blue w-full py-2.5 rounded-xl font-bold text-sm">
+                        <i class="fa-solid fa-plus mr-1"></i> လေ့ကျင့်ခန်း ထည့်မည်
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation Bar (Home View) -->
+        <nav id="bottom-nav" class="fixed bottom-0 w-full max-w-md bg-white border-t-2 border-gray-200 px-4 py-2.5 flex justify-between items-center z-20">
+            <button id="nav-home" onclick="goHome()" class="flex flex-col items-center text-gray-900 bg-yellow-100 border-2 border-[#ffce00] rounded-xl px-3 py-1.5">
+                <i class="fa-solid fa-house text-xl"></i>
+                <span class="text-[10px] font-bold mt-0.5">ပင်မ</span>
+            </button>
+            <button id="nav-practice" onclick="openPractice()" class="flex flex-col items-center text-gray-400 hover:text-gray-600 px-3 py-1">
+                <i class="fa-solid fa-dumbbell text-xl"></i>
+                <span class="text-[10px] font-bold mt-0.5">လေ့ကျင့်</span>
+            </button>
+            <button id="nav-admin" onclick="openAdmin()" class="flex flex-col items-center text-gray-400 hover:text-[#dd0000] px-3 py-1">
+                <i class="fa-solid fa-user-shield text-xl"></i>
+                <span class="text-[10px] font-bold mt-0.5">Admin</span>
+            </button>
+            <button id="nav-profile" onclick="openProfile()" class="flex flex-col items-center text-gray-400 hover:text-gray-600 px-3 py-1">
+                <i class="fa-solid fa-user text-xl"></i>
+                <span class="text-[10px] font-bold mt-0.5">ပရိုဖိုင်</span>
+            </button>
+        </nav>
+
+        <!-- Custom Feedback Drawer (Replaces alert) -->
+        <div id="feedback-drawer" class="hidden fixed bottom-0 w-full max-w-md p-5 z-40 animate-slide-up border-t-2">
+            <div class="flex items-start gap-3 mb-4">
+                <div id="feedback-icon" class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-xl bg-white"></div>
+                <div>
+                    <h3 id="feedback-title" class="text-xl font-bold"></h3>
+                    <p id="feedback-text" class="text-sm font-bold mt-0.5"></p>
+                </div>
+            </div>
+            <button id="btn-next" onclick="nextQuestion()" class="btn-duo w-full py-3.5 rounded-2xl font-bold text-lg text-white">
+                ဆက်သွားမယ်
+            </button>
+        </div>
+
+        <!-- Custom Toast Message Box -->
+        <div id="toast-box" class="hidden fixed top-20 left-1/2 -translate-x-1/2 bg-gray-800 text-white px-5 py-3 rounded-2xl shadow-lg z-50 text-sm font-bold text-center w-[90%] max-w-sm">
+        </div>
+
+    </div>
+
+    <script>
+        // --- Lesson Data (German to Myanmar: A1 - A2 - B1 - B2 | 4 Skills) ---
+        const defaultLessons = [
+            // A1
+            {
+                id: 1, level: "A1", skill: "reading", title: "နှုတ်ဆက်စကား (Reading)", icon: "fa-book-open", color: "bg-[#1f2937] border-black text-[#ffce00]", offset: "0px",
+                questions: [
+                    { type: "reading", word: "Hallo", options: ["မင်္ဂလာပါ", "ကျေးဇူးတင်ပါတယ်", "တာ့တာ", "ဟုတ်ကဲ့"], answer: "မင်္ဂလာပါ" },
+                    { type: "reading", word: "Guten Morgen", options: ["ကောင်းသောည", "မင်္ဂလာနံနက်ခင်းပါ", "ကျေးဇူးပြု၍", "မဟုတ်ပါ"], answer: "မင်္ဂလာနံနက်ခင်းပါ" },
+                    { type: "reading", word: "Danke", options: ["တောင်းပန်ပါတယ်", "တာ့တာ", "ကျေးဇူးတင်ပါတယ်", "ကောင်းသောနေ့"], answer: "ကျေးဇူးတင်ပါတယ်" }
+                ]
+            },
+            {
+                id: 2, level: "A1", skill: "listening", title: "အသံထွက် နားထောင် (Listening)", icon: "fa-headphones", color: "bg-[#dd0000] border-[#990000] text-white", offset: "-45px",
+                questions: [
+                    { type: "listening", word: "Ja", options: ["မဟုတ်ပါ", "ဟုတ်ကဲ့", "ရေ", "ပေါင်မုန့်"], answer: "ဟုတ်ကဲ့" },
+                    { type: "listening", word: "Nein", options: ["ဟုတ်ကဲ့", "ကျေးဇူးတင်ပါတယ်", "မဟုတ်ပါ", "နို့"], answer: "မဟုတ်ပါ" },
+                    { type: "listening", word: "Bitte", options: ["ကျေးဇူးပြု၍ / ရပါတယ်", "မင်္ဂလာပါ", "တာ့တာ", "အိမ်"], answer: "ကျေးဇူးပြု၍ / ရပါတယ်" }
+                ]
+            },
+            {
+                id: 3, level: "A1", skill: "writing", title: "စာလုံးပေါင်း ရေးမယ် (Writing)", icon: "fa-pen", color: "bg-[#ffce00] border-[#d9ae00] text-gray-900", offset: "40px",
+                questions: [
+                    { type: "writing", word: "ရေ", answer: "Wasser" },
+                    { type: "writing", word: "ပေါင်မုန့်", answer: "Brot" },
+                    { type: "writing", word: "ကော်ဖီ", answer: "Kaffee" }
+                ]
+            },
+            {
+                id: 4, level: "A1", skill: "speaking", title: "အသံထွက် ပြောမယ် (Speaking)", icon: "fa-microphone", color: "bg-[#1f2937] border-black text-[#ffce00]", offset: "0px",
+                questions: [
+                    { type: "speaking", word: "Hallo", answer: "Hallo" },
+                    { type: "speaking", word: "Danke", answer: "Danke" },
+                    { type: "speaking", word: "Tschüss", answer: "Tschüss" }
+                ]
+            },
+            // A2
+            {
+                id: 5, level: "A2", skill: "reading", title: "ခရီးသွား (Reading)", icon: "fa-plane", color: "bg-[#1f2937] border-black text-[#ffce00]", offset: "0px",
+                questions: [
+                    { type: "reading", word: "Bahnhof", options: ["လေဆိပ်", "ဘူတာရုံ", "ဆေးရုံ", "ဟိုတယ်"], answer: "ဘူတာရုံ" },
+                    { type: "reading", word: "Fahrkarte", options: ["နိုင်ငံကူးလက်မှတ်", "ခရီးသွားလက်မှတ်", "မြေပုံ", "ငွေ"], answer: "ခရီးသွားလက်မှတ်" }
+                ]
+            },
+            {
+                id: 6, level: "A2", skill: "listening", title: "ကျန်းမာရေး (Listening)", icon: "fa-headphones", color: "bg-[#dd0000] border-[#990000] text-white", offset: "40px",
+                questions: [
+                    { type: "listening", word: "Arzt", options: ["ဆရာဝန်", "ကျောင်းဆရာ", "ရဲ", "စာဖိုမှူး"], answer: "ဆရာဝန်" },
+                    { type: "listening", word: "Krankenhaus", options: ["စာသင်ကျောင်း", "ဆေးရုံ", "စာကြည့်တိုက်", "ဈေး"], answer: "ဆေးရုံ" }
+                ]
+            },
+            {
+                id: 7, level: "A2", skill: "writing", title: "နေ့စဉ်သုံး (Writing)", icon: "fa-pen", color: "bg-[#ffce00] border-[#d9ae00] text-gray-900", offset: "-40px",
+                questions: [
+                    { type: "writing", word: "ဆရာဝန်", answer: "Arzt" },
+                    { type: "writing", word: "ဆေးဝါး", answer: "Medikament" }
+                ]
+            },
+            {
+                id: 8, level: "A2", skill: "speaking", title: "ဈေးဝယ် (Speaking)", icon: "fa-microphone", color: "bg-[#1f2937] border-black text-[#ffce00]", offset: "0px",
+                questions: [
+                    { type: "speaking", word: "Einkaufen", answer: "Einkaufen" },
+                    { type: "speaking", word: "Bahnhof", answer: "Bahnhof" }
+                ]
+            },
+            // B1
+            {
+                id: 9, level: "B1", skill: "reading", title: "အလုပ်အကိုင် (Reading)", icon: "fa-briefcase", color: "bg-[#ffce00] border-[#d9ae00] text-gray-900", offset: "-40px",
+                questions: [
+                    { type: "reading", word: "Bewerbung", options: ["အလုပ်လျှောက်လွှာ", "စာချုပ်", "လစာ", "အားလပ်ရက်"], answer: "အလုပ်လျှောက်လွှာ" },
+                    { type: "reading", word: "Erfahrung", options: ["အတွေ့အကြုံ", "ပညာရေး", "အချိန်", "အိပ်မက်"], answer: "အတွေ့အကြုံ" }
+                ]
+            },
+            {
+                id: 10, level: "B1", skill: "writing", title: "ရုံးသုံးစကား (Writing)", icon: "fa-pen", color: "bg-[#dd0000] border-[#990000] text-white", offset: "40px",
+                questions: [
+                    { type: "writing", word: "အစည်းအဝေး", answer: "Besprechung" },
+                    { type: "writing", word: "အတွေ့အကြုံ", answer: "Erfahrung" }
+                ]
+            },
+            // B2
+            {
+                id: 11, level: "B2", skill: "reading", title: "သတင်းနှင့် နည်းပညာ (Reading)", icon: "fa-laptop-code", color: "bg-[#1f2937] border-black text-[#ffce00]", offset: "0px",
+                questions: [
+                    { type: "reading", word: "Nachhaltigkeit", options: ["ရေရှည်တည်တံ့မှု", "တိုးတက်မှု", "စီးပွားရေး", "ယဉ်ကျေးမှု"], answer: "ရေရှည်တည်တံ့မှု" },
+                    { type: "reading", word: "Verantwortung", options: ["တာဝန်ယူမှု", "အခွင့်အရေး", "လွတ်လပ်မှု", "အမြင်"], answer: "တာဝန်ယူမှု" }
+                ]
+            },
+            {
+                id: 12, level: "B2", skill: "speaking", title: "ဆွေးနွေးပြောဆိုမှု (Speaking)", icon: "fa-microphone", color: "bg-[#dd0000] border-[#990000] text-white", offset: "40px",
+                questions: [
+                    { type: "speaking", word: "Nachhaltigkeit", answer: "Nachhaltigkeit" },
+                    { type: "speaking", word: "Verantwortung", answer: "Verantwortung" }
+                ]
+            }
+        ];
+
+        // Load from localStorage or use default
+        let lessons = JSON.parse(localStorage.getItem('deutschMM_lessons')) || defaultLessons;
+
+        function saveLessons() {
+            localStorage.setItem('deutschMM_lessons', JSON.stringify(lessons));
+        }
+
+        // --- App State (with Persistence for Progress, Vocab, Mistakes, SRS) ---
+        const defaultState = {
+            xp: 120,
+            hearts: 5,
+            streak: 3,
+            activeLevel: 'A1',
+            activeSkill: 'all',
+            completedLessons: [],
+            learnedVocab: {}, // { word: { meaning, level: 1, nextReview: timestamp } }
+            mistakes: [],     // [ { word, options, answer } ]
+            currentLesson: null,
+            currentQIndex: 0,
+            selectedOption: null,
+            correctCount: 0
+        };
+        let state = JSON.parse(localStorage.getItem('deutschMM_state')) || defaultState;
+
+        function saveState() {
+            localStorage.setItem('deutschMM_state', JSON.stringify({
+                xp: state.xp,
+                hearts: state.hearts,
+                streak: state.streak,
+                activeLevel: state.activeLevel,
+                activeSkill: state.activeSkill || 'all',
+                completedLessons: state.completedLessons,
+                learnedVocab: state.learnedVocab,
+                mistakes: state.mistakes
+            }));
+        }
+
+        // --- Render Learning Path ---
+        function renderPath() {
+            const container = document.getElementById('learning-path');
+            container.innerHTML = '';
+
+            // Level Selector (A1 - A2 - B1 - B2)
+            const levels = ['A1', 'A2', 'B1', 'B2'];
+            const levelBar = document.createElement('div');
+            levelBar.className = 'flex gap-2 w-full justify-center mb-2';
+            levels.forEach(lvl => {
+                const btn = document.createElement('button');
+                const isActive = state.activeLevel === lvl;
+                btn.className = `px-4 py-1.5 rounded-xl font-display font-black text-sm border-2 transition ${isActive ? 'bg-[#1f2937] text-[#ffce00] border-black shadow-sm' : 'bg-white text-gray-500 border-gray-200 hover:bg-gray-100'}`;
+                btn.innerText = lvl;
+                btn.onclick = () => {
+                    state.activeLevel = lvl;
+                    saveState();
+                    renderPath();
+                };
+                levelBar.appendChild(btn);
+            });
+            container.appendChild(levelBar);
+
+            // 4 Skills Filter Bar
+            const skills = [
+                { id: 'all', label: 'အားလုံး', icon: 'fa-layer-group' },
+                { id: 'reading', label: 'Reading', icon: 'fa-book-open' },
+                { id: 'listening', label: 'Listening', icon: 'fa-headphones' },
+                { id: 'writing', label: 'Writing', icon: 'fa-pen' },
+                { id: 'speaking', label: 'Speaking', icon: 'fa-microphone' }
+            ];
+            const skillBar = document.createElement('div');
+            skillBar.className = 'flex gap-1.5 w-full justify-center flex-wrap mb-4';
+            skills.forEach(sk => {
+                const btn = document.createElement('button');
+                const isActive = (state.activeSkill || 'all') === sk.id;
+                btn.className = `px-2.5 py-1 rounded-full text-[11px] font-bold border flex items-center gap-1 transition ${isActive ? 'bg-[#dd0000] text-white border-[#990000]' : 'bg-gray-50 text-gray-600 border-gray-200 hover:bg-gray-100'}`;
+                btn.innerHTML = `<i class="fa-solid ${sk.icon}"></i> ${sk.label}`;
+                btn.onclick = () => {
+                    state.activeSkill = sk.id;
+                    saveState();
+                    renderPath();
+                };
+                skillBar.appendChild(btn);
+            });
+            container.appendChild(skillBar);
+
+            const filteredLessons = lessons.filter(l => {
+                const matchLevel = (l.level || 'A1') === state.activeLevel;
+                const matchSkill = (state.activeSkill || 'all') === 'all' || (l.skill || 'reading') === state.activeSkill;
+                return matchLevel && matchSkill;
+            });
+
+            if (filteredLessons.length === 0) {
+                container.innerHTML += `<p class="text-sm font-bold text-gray-400 mt-6">ဒီ Level မှာ သင်ခန်းစာ မရှိသေးပါ။ Admin မှတဆင့် ထည့်သွင်းနိုင်ပါသည်။</p>`;
+                return;
+            }
+
+            filteredLessons.forEach((lesson) => {
+                const isCompleted = state.completedLessons.includes(lesson.id);
+                const wrapper = document.createElement('div');
+                wrapper.className = 'flex flex-col items-center';
+                wrapper.style.transform = `translateX(${lesson.offset})`;
+
+                const btn = document.createElement('button');
+                btn.className = `lesson-node w-20 h-20 rounded-full flex items-center justify-center text-2xl shadow-md text-white relative ${lesson.locked ? 'bg-gray-200 border-gray-300 text-gray-400 locked cursor-not-allowed' : lesson.color}`;
+                
+                if (isCompleted) {
+                    btn.innerHTML = `<i class="fa-solid fa-check text-3xl"></i>`;
+                } else {
+                    btn.innerHTML = `<i class="fa-solid ${lesson.icon}"></i>`;
+                }
+
+                btn.onclick = () => {
+                    if (lesson.locked) {
+                        showMessage('အရှေ့က သင်ခန်းစာများကို အရင်ပြီးအောင် လေ့လာပါ!');
+                    } else {
+                        startLesson(lesson.id);
+                    }
+                };
+
+                const label = document.createElement('span');
+                label.className = 'text-xs font-bold text-gray-600 mt-2 bg-white px-2.5 py-0.5 rounded-full border border-gray-200 shadow-sm';
+                label.innerText = lesson.title;
+
+                wrapper.appendChild(btn);
+                wrapper.appendChild(label);
+                container.appendChild(wrapper);
+            });
+        }
+
+        // --- Navigation Helpers ---
+        function switchView(viewId) {
+            ['view-home', 'view-lesson', 'view-complete', 'view-admin', 'view-practice', 'view-profile', 'feedback-drawer'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+
+            document.getElementById(viewId).classList.remove('hidden');
+
+            const navIds = { 'view-home': 'nav-home', 'view-practice': 'nav-practice', 'view-admin': 'nav-admin', 'view-profile': 'nav-profile' };
+            const isMainTab = Object.keys(navIds).includes(viewId);
+
+            if (isMainTab) {
+                document.getElementById('home-header').classList.remove('hidden');
+                document.getElementById('bottom-nav').classList.remove('hidden');
+                updateStatsUI();
+
+                Object.values(navIds).forEach(nid => {
+                    const btn = document.getElementById(nid);
+                    if (btn) btn.className = "flex flex-col items-center text-gray-400 hover:text-gray-600 px-3 py-1";
+                });
+                const activeBtn = document.getElementById(navIds[viewId]);
+                if (activeBtn) {
+                    activeBtn.className = "flex flex-col items-center text-gray-900 bg-yellow-100 border-2 border-[#ffce00] rounded-xl px-3 py-1.5";
+                }
+                if (viewId === 'view-home') renderPath();
+            } else {
+                document.getElementById('home-header').classList.add('hidden');
+                document.getElementById('bottom-nav').classList.add('hidden');
+            }
+        }
+
+        function goHome() {
+            switchView('view-home');
+        }
+
+        function openPractice() {
+            renderPracticeHub();
+            switchView('view-practice');
+        }
+
+        function openProfile() {
+            renderProfile();
+            switchView('view-profile');
+        }
+
+        function openAdmin() {
+            populateAdminLessonSelect();
+            switchView('view-admin');
+        }
+
+        // --- Practice Hub (SRS, Vocab Bank, Mistakes) ---
+        function renderPracticeHub() {
+            document.getElementById('practice-mistake-count').innerText = state.mistakes.length;
+            const vocabKeys = Object.keys(state.learnedVocab);
+            document.getElementById('practice-vocab-count').innerText = vocabKeys.length;
+            document.getElementById('practice-srs-count').innerText = vocabKeys.length;
+
+            const list = document.getElementById('vocab-list');
+            list.innerHTML = '';
+            if (vocabKeys.length === 0) {
+                list.innerHTML = `<p class="text-xs text-gray-400 font-bold text-center py-4">သင်ခန်းစာများ လေ့လာပြီးပါက စကားလုံးများ ဤနေရာတွင် ပေါ်လာပါမည်။</p>`;
+                return;
+            }
+            vocabKeys.forEach(word => {
+                const item = state.learnedVocab[word];
+                const div = document.createElement('div');
+                div.className = 'flex items-center justify-between bg-gray-50 p-3 rounded-xl border border-gray-200';
+                div.innerHTML = `
+                    <div>
+                        <p class="font-display font-bold text-gray-900">${word}</p>
+                        <p class="text-xs font-bold text-gray-600">${item.meaning}</p>
+                    </div>
+                    <button onclick="speakWord('${word.replace(/'/g, "\\'")}')" class="w-9 h-9 rounded-lg bg-[#1f2937] text-[#ffce00] flex items-center justify-center">
+                        <i class="fa-solid fa-volume-high text-xs"></i>
+                    </button>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function startMistakeReview() {
+            if (state.mistakes.length === 0) {
+                showMessage('အမှားမှတ်တမ်း မရှိသေးပါ။ အရမ်းတော်ပါတယ်!');
+                return;
+            }
+            state.currentLesson = { id: 'mistakes', title: 'အမှားပြန်လည်လေ့လာခြင်း', questions: [...state.mistakes] };
+            state.currentQIndex = 0;
+            state.correctCount = 0;
+            state.selectedOption = null;
+            switchView('view-lesson');
+            renderQuestion();
+        }
+
+        function startSRSReview() {
+            const vocabKeys = Object.keys(state.learnedVocab);
+            if (vocabKeys.length === 0) {
+                showMessage('SRS လေ့ကျင့်ရန် သင်ခန်းစာတစ်ခု အရင်ပြီးအောင် လေ့လာပါ!');
+                return;
+            }
+            // Build review questions from lowest SRS level first
+            const sorted = vocabKeys.sort((a, b) => (state.learnedVocab[a].level || 1) - (state.learnedVocab[b].level || 1)).slice(0, 5);
+            const allMeanings = Object.values(state.learnedVocab).map(v => v.meaning);
+            const qs = sorted.map(w => {
+                const ans = state.learnedVocab[w].meaning;
+                let opts = [ans];
+                const pool = allMeanings.filter(m => m !== ans).sort(() => Math.random() - 0.5);
+                opts.push(...pool.slice(0, 3));
+                while (opts.length < 4) opts.push("မသိပါ");
+                return { word: w, options: opts.sort(() => Math.random() - 0.5), answer: ans };
+            });
+            state.currentLesson = { id: 'srs', title: 'SRS ပြန်လည်နွှေးခြင်း', questions: qs };
+            state.currentQIndex = 0;
+            state.correctCount = 0;
+            state.selectedOption = null;
+            switchView('view-lesson');
+            renderQuestion();
+        }
+
+        // --- Profile & Rewards ---
+        function renderProfile() {
+            document.getElementById('prof-streak').innerText = state.streak;
+            document.getElementById('prof-xp').innerText = state.xp;
+            const vocabCount = Object.keys(state.learnedVocab).length;
+            document.getElementById('prof-vocab').innerText = vocabCount;
+
+            const badges = [
+                { title: "ပထမဆုံး ခြေလှမ်း", desc: "သင်ခန်းစာ (၁) ခု ပြီးဆုံးခြင်း", icon: "fa-flag", unlocked: state.completedLessons.length >= 1 },
+                { title: "စကားလုံး စုဆောင်းသူ", desc: "စကားလုံး (၅) လုံးနှင့်အထက် သင်ယူခြင်း", icon: "fa-book-open", unlocked: vocabCount >= 5 },
+                { title: "XP ချန်ပီယံ", desc: "XP 150 နှင့်အထက် ရရှိခြင်း", icon: "fa-trophy", unlocked: state.xp >= 150 },
+                { title: "Streak မင်းသား", desc: "၃ ရက်ဆက်တိုက် လေ့လာခြင်း", icon: "fa-fire", unlocked: state.streak >= 3 }
+            ];
+
+            const list = document.getElementById('badges-list');
+            list.innerHTML = '';
+            badges.forEach(b => {
+                const div = document.createElement('div');
+                div.className = `flex items-center gap-3 p-3 rounded-xl border-2 ${b.unlocked ? 'bg-yellow-50 border-[#ffce00]' : 'bg-gray-50 border-gray-200 opacity-60'}`;
+                div.innerHTML = `
+                    <div class="w-11 h-11 rounded-full flex items-center justify-center text-lg ${b.unlocked ? 'bg-[#1f2937] text-[#ffce00]' : 'bg-gray-200 text-gray-400'}">
+                        <i class="fa-solid ${b.icon}"></i>
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-bold text-sm text-gray-900">${b.title}</p>
+                        <p class="text-xs text-gray-500 font-bold">${b.desc}</p>
+                    </div>
+                    ${b.unlocked ? '<i class="fa-solid fa-circle-check text-[#dd0000] text-xl"></i>' : '<i class="fa-solid fa-lock text-gray-400"></i>'}
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function populateAdminLessonSelect() {
+            const select = document.getElementById('admin-target-lesson');
+            select.innerHTML = '';
+            lessons.forEach(l => {
+                const opt = document.createElement('option');
+                opt.value = l.id;
+                opt.innerText = `${l.title} (${l.questions.length} မေးခွန်း)`;
+                select.appendChild(opt);
+            });
+        }
+
+        function adminAddLesson() {
+            const title = document.getElementById('admin-lesson-title').value.trim();
+            const level = document.getElementById('admin-lesson-level').value;
+            const skill = document.getElementById('admin-lesson-skill').value;
+            const color = document.getElementById('admin-lesson-color').value;
+            if (!title) {
+                showMessage('ကျေးဇူးပြု၍ သင်ခန်းစာ ခေါင်းစဉ် ရေးပါ။');
+                return;
+            }
+            const iconMap = { reading: 'fa-book-open', listening: 'fa-headphones', writing: 'fa-pen', speaking: 'fa-microphone' };
+            const offsets = ["0px", "-45px", "40px"];
+            const newId = lessons.length > 0 ? Math.max(...lessons.map(l => l.id)) + 1 : 1;
+            lessons.push({
+                id: newId,
+                level: level,
+                skill: skill,
+                title: title,
+                icon: iconMap[skill] || "fa-star",
+                color: color,
+                offset: offsets[newId % offsets.length],
+                questions: []
+            });
+            saveLessons();
+            populateAdminLessonSelect();
+            document.getElementById('admin-lesson-title').value = '';
+            showMessage(`"${title}" (${level} - ${skill}) သင်ခန်းစာအသစ်ကို ထည့်သွင်းပြီးပါပြီ!`);
+        }
+
+        function adminAddQuestion() {
+            const lessonId = parseInt(document.getElementById('admin-target-lesson').value);
+            const word = document.getElementById('admin-word').value.trim();
+            const answer = document.getElementById('admin-answer').value.trim();
+            const w1 = document.getElementById('admin-wrong1').value.trim();
+            const w2 = document.getElementById('admin-wrong2').value.trim();
+            const w3 = document.getElementById('admin-wrong3').value.trim();
+
+            if (!word || !answer || !w1 || !w2 || !w3) {
+                showMessage('အကွက်အားလုံးကို ပြည့်စုံအောင် ဖြည့်ပေးပါ။');
+                return;
+            }
+
+            const lesson = lessons.find(l => l.id === lessonId);
+            if (lesson) {
+                const options = [answer, w1, w2, w3].sort(() => Math.random() - 0.5);
+                lesson.questions.push({ word, options, answer });
+                saveLessons();
+                populateAdminLessonSelect();
+                document.getElementById('admin-word').value = '';
+                document.getElementById('admin-answer').value = '';
+                document.getElementById('admin-wrong1').value = '';
+                document.getElementById('admin-wrong2').value = '';
+                document.getElementById('admin-wrong3').value = '';
+                showMessage(`"${word}" စကားလုံးအသစ်ကို ထည့်သွင်းပြီးပါပြီ!`);
+            }
+        }
+
+        function confirmExit() {
+            goHome();
+        }
+
+        function updateStatsUI() {
+            document.getElementById('stat-xp').innerText = state.xp;
+            document.getElementById('stat-hearts').innerText = state.hearts;
+            document.getElementById('stat-streak').innerText = state.streak;
+            document.getElementById('lesson-hearts').innerText = state.hearts;
+        }
+
+        // --- Lesson Logic ---
+        function startLesson(lessonId) {
+            if (state.hearts <= 0) {
+                state.hearts = 5; // Auto-refill for demo convenience
+                showMessage('အသက် (Hearts) ပြန်လည်ဖြည့်ပေးလိုက်ပါပြီ! ဆက်လေ့လာပါ။');
+            }
+            const lesson = lessons.find(l => l.id === lessonId);
+            if (!lesson.questions || lesson.questions.length === 0) {
+                showMessage('ဒီသင်ခန်းစာထဲမှာ မေးခွန်းမရှိသေးပါ။ Admin မှတဆင့် ထည့်သွင်းပါ!');
+                return;
+            }
+            state.currentLesson = lesson;
+            state.currentQIndex = 0;
+            state.correctCount = 0;
+            state.selectedOption = null;
+
+            switchView('view-lesson');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = state.currentLesson.questions[state.currentQIndex];
+            const qType = q.type || state.currentLesson.skill || 'reading';
+            const total = state.currentLesson.questions.length;
+            const progress = (state.currentQIndex / total) * 100;
+
+            document.getElementById('lesson-progress').style.width = `${progress}%`;
+            document.getElementById('lesson-hearts').innerText = state.hearts;
+            state.selectedOption = null;
+
+            // Reset Check Button
+            const btnCheck = document.getElementById('btn-check');
+            btnCheck.disabled = true;
+            btnCheck.className = "btn-duo w-full py-3.5 rounded-2xl font-bold text-lg tracking-wide uppercase bg-gray-200 text-gray-400 border-gray-300 cursor-not-allowed transition";
+
+            // Hide feedback drawer
+            document.getElementById('feedback-drawer').classList.add('hidden');
+            document.getElementById('bottom-bar').classList.remove('hidden');
+
+            const optionsContainer = document.getElementById('options-container');
+            const writingContainer = document.getElementById('writing-container');
+            const speakingContainer = document.getElementById('speaking-container');
+            const titleEl = document.getElementById('question-title');
+            const wordEl = document.getElementById('question-word');
+            const hintEl = document.getElementById('question-hint');
+
+            optionsContainer.classList.add('hidden');
+            writingContainer.classList.add('hidden');
+            speakingContainer.classList.add('hidden');
+
+            if (qType === 'listening') {
+                titleEl.innerText = "အသံထွက်ကို နားထောင်ပြီး အဖြေမှန်ရွေးပါ (Listening)";
+                wordEl.innerText = "???";
+                hintEl.innerText = "နားထောင်ရန် အသံခလုတ်ကို နှိပ်ပါ";
+                optionsContainer.classList.remove('hidden');
+                optionsContainer.innerHTML = '';
+                q.options.forEach((opt) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'btn-duo btn-white w-full py-3.5 px-4 rounded-2xl text-left font-bold text-base flex items-center justify-between';
+                    btn.innerText = opt;
+                    btn.onclick = () => selectOption(btn, opt);
+                    optionsContainer.appendChild(btn);
+                });
+                setTimeout(() => speakWord(q.word), 300);
+            } else if (qType === 'writing') {
+                titleEl.innerText = "ဂျာမန်စကားလုံးကို ရိုက်ထည့်ပါ (Writing)";
+                wordEl.innerText = q.word;
+                hintEl.innerText = "မြန်မာအဓိပ္ပာယ်ကို ဂျာမန်လို ရေးပါ";
+                writingContainer.classList.remove('hidden');
+                const input = document.getElementById('writing-input');
+                input.value = '';
+                input.oninput = () => {
+                    state.selectedOption = input.value.trim();
+                    if (state.selectedOption.length > 0) {
+                        btnCheck.disabled = false;
+                        btnCheck.className = "btn-duo btn-green w-full py-3.5 rounded-2xl font-bold text-lg tracking-wide uppercase cursor-pointer";
+                    } else {
+                        btnCheck.disabled = true;
+                        btnCheck.className = "btn-duo w-full py-3.5 rounded-2xl font-bold text-lg tracking-wide uppercase bg-gray-200 text-gray-400 border-gray-300 cursor-not-allowed transition";
+                    }
+                };
+            } else if (qType === 'speaking') {
+                titleEl.innerText = "အောက်ပါစကားလုံးကို အသံထွက်ဖတ်ပြပါ (Speaking)";
+                wordEl.innerText = q.word;
+                hintEl.innerText = "အသံထွက်နမူနာ နားထောင်နိုင်ပါသည်";
+                speakingContainer.classList.remove('hidden');
+                document.getElementById('speaking-status').innerText = "မိုက်ခရိုဖုန်းကို နှိပ်ပြီး ဂျာမန်လို ဖတ်ပြပါ";
+                document.getElementById('speaking-transcript').innerText = "";
+                setTimeout(() => speakWord(q.word), 300);
+            } else {
+                // Default: Reading
+                titleEl.innerText = "မှန်ကန်သော မြန်မာဘာသာပြန်ကို ရွေးပါ (Reading)";
+                wordEl.innerText = q.word;
+                hintEl.innerText = "အသံထွက်နားထောင်ရန် နှိပ်ပါ";
+                optionsContainer.classList.remove('hidden');
+                optionsContainer.innerHTML = '';
+                q.options.forEach((opt) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'btn-duo btn-white w-full py-3.5 px-4 rounded-2xl text-left font-bold text-base flex items-center justify-between';
+                    btn.innerText = opt;
+                    btn.onclick = () => selectOption(btn, opt);
+                    optionsContainer.appendChild(btn);
+                });
+                setTimeout(() => speakWord(q.word), 300);
+            }
+        }
+
+        function startSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const statusEl = document.getElementById('speaking-status');
+            const transcriptEl = document.getElementById('speaking-transcript');
+            const btnCheck = document.getElementById('btn-check');
+
+            if (!SpeechRecognition) {
+                statusEl.innerText = "သင့် Browser သည် အသံဖမ်းစနစ် (Speech Recognition) ကို မထောက်ပံ့ပါ။ အောက်ပါ ခလုတ်ဖြင့် ကျော်ဖြတ်နိုင်ပါသည်။";
+                state.selectedOption = state.currentLesson.questions[state.currentQIndex].answer;
+                btnCheck.disabled = false;
+                btnCheck.className = "btn-duo btn-green w-full py-3.5 rounded-2xl font-bold text-lg tracking-wide uppercase cursor-pointer";
+                return;
+            }
+
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'de-DE';
+            recognition.interimResults = false;
+            statusEl.innerText = "နားထောင်နေပါသည်... ဂျာမန်လို ပြောပါ";
+
+            recognition.onresult = (event) => {
+                const spoken = event.results[0][0].transcript;
+                transcriptEl.innerText = `"${spoken}"`;
+                statusEl.innerText = "အသံဖမ်းယူပြီးပါပြီ! စစ်ဆေးမယ် ခလုတ်ကို နှိပ်ပါ။";
+                state.selectedOption = spoken;
+                btnCheck.disabled = false;
+                btnCheck.className = "btn-duo btn-green w-full py-3.5 rounded-2xl font-bold text-lg tracking-wide uppercase cursor-pointer";
+            };
+            recognition.onerror = () => {
+                statusEl.innerText = "အသံမကြားရပါ။ ထပ်မံကြိုးစားကြည့်ပါ။";
+            };
+            recognition.start();
+        }
+
+        function selectOption(clickedBtn, optValue) {
+            // Remove selected class from all
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+            buttons.forEach(b => b.classList.remove('selected'));
+
+            // Add to clicked
+            clickedBtn.classList.add('selected');
+            state.selectedOption = optValue;
+
+            // Enable check button
+            const btnCheck = document.getElementById('btn-check');
+            btnCheck.disabled = false;
+            btnCheck.className = "btn-duo btn-green w-full py-3.5 rounded-2xl font-bold text-lg tracking-wide uppercase cursor-pointer";
+        }
+
+        function checkAnswer() {
+            const q = state.currentLesson.questions[state.currentQIndex];
+            const qType = q.type || state.currentLesson.skill || 'reading';
+            let isCorrect = false;
+            if (qType === 'writing' || qType === 'speaking') {
+                isCorrect = (state.selectedOption || '').trim().toLowerCase() === q.answer.trim().toLowerCase();
+            } else {
+                isCorrect = state.selectedOption === q.answer;
+            }
+
+            const drawer = document.getElementById('feedback-drawer');
+            const icon = document.getElementById('feedback-icon');
+            const title = document.getElementById('feedback-title');
+            const text = document.getElementById('feedback-text');
+            const btnNext = document.getElementById('btn-next');
+
+            document.getElementById('bottom-bar').classList.add('hidden');
+            drawer.classList.remove('hidden');
+
+            if (isCorrect) {
+                state.correctCount++;
+                // Record to Vocab Bank & upgrade SRS level
+                const currentLevel = state.learnedVocab[q.word]?.level || 0;
+                state.learnedVocab[q.word] = { meaning: q.answer, level: currentLevel + 1, nextReview: Date.now() + 86400000 };
+                // Remove from mistakes if answered correctly
+                state.mistakes = state.mistakes.filter(m => m.word !== q.word);
+                saveState();
+
+                drawer.className = "fixed bottom-0 w-full max-w-md p-5 z-40 animate-slide-up bg-[#fff8db] border-t-2 border-[#ffce00]";
+                icon.className = "w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-xl bg-[#1f2937] text-[#ffce00]";
+                icon.innerHTML = `<i class="fa-solid fa-check"></i>`;
+                title.className = "text-xl font-bold text-gray-900";
+                title.innerText = "မှန်ကန်ပါတယ်! အရမ်းတော်တယ်!";
+                text.className = "text-sm font-bold text-gray-700 mt-0.5";
+                text.innerText = `${q.word} = ${q.answer}`;
+                btnNext.className = "btn-duo btn-gold w-full py-3.5 rounded-2xl font-bold text-lg";
+            } else {
+                state.hearts = Math.max(0, state.hearts - 1);
+                // Record mistake & lower SRS level
+                if (!state.mistakes.some(m => m.word === q.word)) {
+                    state.mistakes.push(q);
+                }
+                state.learnedVocab[q.word] = { meaning: q.answer, level: 1, nextReview: Date.now() };
+                saveState();
+
+                document.getElementById('lesson-hearts').innerText = state.hearts;
+                drawer.className = "fixed bottom-0 w-full max-w-md p-5 z-40 animate-slide-up bg-[#ffe5e5] border-t-2 border-[#dd0000]";
+                icon.className = "w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-xl bg-white text-[#dd0000]";
+                icon.innerHTML = `<i class="fa-solid fa-xmark"></i>`;
+                title.className = "text-xl font-bold text-[#dd0000]";
+                title.innerText = "အဖြေမှားသွားပါတယ်";
+                text.className = "text-sm font-bold text-[#990000] mt-0.5";
+                text.innerText = `အဖြေမှန်မှာ - ${q.answer}`;
+                btnNext.className = "btn-duo btn-red w-full py-3.5 rounded-2xl font-bold text-lg text-white";
+            }
+        }
+
+        function nextQuestion() {
+            state.currentQIndex++;
+            if (state.currentQIndex < state.currentLesson.questions.length) {
+                renderQuestion();
+            } else {
+                finishLesson();
+            }
+        }
+
+        function finishLesson() {
+            state.xp += 20;
+            if (typeof state.currentLesson.id === 'number' && !state.completedLessons.includes(state.currentLesson.id)) {
+                state.completedLessons.push(state.currentLesson.id);
+            }
+            saveState();
+            const accuracy = Math.round((state.correctCount / state.currentLesson.questions.length) * 100);
+            document.getElementById('complete-accuracy').innerText = `${accuracy}%`;
+            document.getElementById('lesson-progress').style.width = `100%`;
+            switchView('view-complete');
+        }
+
+        // --- Text to Speech (German) ---
+        function speakCurrentWord() {
+            const q = state.currentLesson.questions[state.currentQIndex];
+            if (q) speakWord(q.word);
+        }
+
+        function speakWord(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'de-DE';
+                utterance.rate = 0.85;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // --- Custom Toast Notification ---
+        let toastTimer;
+        function showMessage(msg) {
+            const box = document.getElementById('toast-box');
+            box.innerText = msg;
+            box.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 2800);
+        }
+
+        // --- Init ---
+        window.onload = () => {
+            updateStatsUI();
+            renderPath();
+        };
+    </script>
+</body>
+</html>
